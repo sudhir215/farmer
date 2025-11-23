@@ -4,7 +4,7 @@ import '../theme/app_theme.dart';
 
 class AnimatedTextField extends StatelessWidget {
   final TextEditingController controller;
-  final String labelText;
+  final String hintText; // use hintText instead of labelText
   final int delay;
   final TextInputType? keyboardType;
   final bool obscureText;
@@ -14,7 +14,7 @@ class AnimatedTextField extends StatelessWidget {
   const AnimatedTextField({
     super.key,
     required this.controller,
-    required this.labelText,
+    required this.hintText,
     this.delay = 0,
     this.keyboardType,
     this.obscureText = false,
@@ -41,11 +41,13 @@ class AnimatedTextField extends StatelessWidget {
           validator: validator,
           onChanged: onChanged,
           decoration: InputDecoration(
-            labelText: labelText,
-            labelStyle: const TextStyle(color: AppColors.textSecondary),
+            hintText: hintText,
+            hintStyle: const TextStyle(color: AppColors.textSecondary),
+            // Prevent label floating: we are not using labelText anymore
+            floatingLabelBehavior: FloatingLabelBehavior.never,
             border: const OutlineInputBorder(),
             filled: true,
-            fillColor: Colors.white70,
+            fillColor: Colors.white,
             errorStyle: const TextStyle(color: Colors.red),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(14),
@@ -57,92 +59,6 @@ class AnimatedTextField extends StatelessWidget {
             ),
           ),
         ),
-      ),
-    );
-  }
-}
-
-class AnimatedButton extends StatelessWidget {
-  final String text;
-  final VoidCallback onPressed;
-  final int delay;
-  final ButtonStyle? style;
-  final Widget? icon;
-
-  const AnimatedButton({
-    super.key,
-    required this.text,
-    required this.onPressed,
-    this.delay = 0,
-    this.style,
-    this.icon,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Animate(
-      effects: [
-        FadeEffect(
-          duration: const Duration(milliseconds: 500),
-          delay: Duration(milliseconds: delay),
-        ),
-      ],
-      child: ElevatedButton(
-        onPressed: onPressed,
-        style: style,
-        child: icon != null
-            ? Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  icon!,
-                  const SizedBox(width: 8),
-                  Text(text),
-                ],
-              )
-            : Text(text),
-      ),
-    );
-  }
-}
-
-class AnimatedTextButton extends StatelessWidget {
-  final String text;
-  final VoidCallback onPressed;
-  final int delay;
-  final ButtonStyle? style;
-  final Widget? icon;
-
-  const AnimatedTextButton({
-    super.key,
-    required this.text,
-    required this.onPressed,
-    this.delay = 0,
-    this.style,
-    this.icon,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Animate(
-      effects: [
-        FadeEffect(
-          duration: const Duration(milliseconds: 500),
-          delay: Duration(milliseconds: delay),
-        ),
-      ],
-      child: TextButton(
-        onPressed: onPressed,
-        style: style,
-        child: icon != null
-            ? Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  icon!,
-                  const SizedBox(width: 8),
-                  Text(text),
-                ],
-              )
-            : Text(text),
       ),
     );
   }
